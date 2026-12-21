@@ -1,0 +1,127 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Nova Calculator Pro - A modern scientific calculator.">
+  <title>Nova Calculator Pro | Javeria Hammad</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="ambient ambient-one"></div>
+  <div class="ambient ambient-two"></div>
+
+  <header class="topbar">
+    <a class="brand" href="#">
+      <span class="brand-icon">▦</span>
+      <span>Nova <b>Calculator</b><small>CALCULATE · EXPLORE · EXCEL</small></span>
+    </a>
+    <button class="theme-toggle" id="themeToggle" aria-label="Toggle theme">
+      <span id="themeIcon">☼</span>
+    </button>
+  </header>
+
+  <main class="workspace">
+    <section class="calculator-card">
+      <div class="display">
+        <div class="display-top">
+          <span class="mode-label" id="modeLabel">◉ Standard</span>
+          <div class="display-actions">
+            <button id="copyButton" title="Copy result">▢</button>
+            <button id="clearButton" title="Clear">⌫</button>
+          </div>
+        </div>
+        <div class="expression" id="expression">0</div>
+        <div class="result" id="result">0</div>
+        <div class="display-status" id="status">Ready to calculate</div>
+      </div>
+
+      <div class="mode-row">
+        <button class="mode-button active" id="standardMode">Standard</button>
+        <button class="mode-button" id="scientificMode">Scientific</button>
+        <button class="angle-button" id="angleButton">DEG ▾</button>
+      </div>
+
+      <div class="scientific-keys" id="scientificKeys" hidden>
+        <button data-action="function" data-value="sin(">sin</button>
+        <button data-action="function" data-value="cos(">cos</button>
+        <button data-action="function" data-value="tan(">tan</button>
+        <button data-action="function" data-value="log(">log</button>
+        <button data-action="function" data-value="ln(">ln</button>
+        <button data-action="function" data-value="sqrt(">√</button>
+        <button data-action="function" data-value="^2">x²</button>
+        <button data-action="function" data-value="^">xʸ</button>
+        <button data-action="function" data-value="pi">π</button>
+        <button data-action="function" data-value="e">e</button>
+        <button data-action="function" data-value="(">(</button>
+        <button data-action="function" data-value=")">)</button>
+      </div>
+
+      <div class="memory-keys">
+        <button data-action="memory" data-value="MC">MC</button>
+        <button data-action="memory" data-value="MR">MR</button>
+        <button data-action="memory" data-value="M+">M+</button>
+        <button data-action="memory" data-value="M-">M−</button>
+        <button class="clear-key" data-action="clear">C</button>
+      </div>
+
+      <div class="keypad">
+        <button class="function-key" data-action="function" data-value="sqrt(">√</button>
+        <button class="function-key" data-action="function" data-value="^2">x²</button>
+        <button class="function-key" data-action="function" data-value="^">xʸ</button>
+        <button class="function-key" data-action="function" data-value="%">%</button>
+        <button class="operator-key" data-action="operator" data-value="/">÷</button>
+
+        <button data-action="number" data-value="7">7</button>
+        <button data-action="number" data-value="8">8</button>
+        <button data-action="number" data-value="9">9</button>
+        <button class="operator-key" data-action="operator" data-value="*">×</button>
+
+        <button data-action="number" data-value="4">4</button>
+        <button data-action="number" data-value="5">5</button>
+        <button data-action="number" data-value="6">6</button>
+        <button class="operator-key" data-action="operator" data-value="-">−</button>
+
+        <button data-action="number" data-value="1">1</button>
+        <button data-action="number" data-value="2">2</button>
+        <button data-action="number" data-value="3">3</button>
+        <button class="operator-key" data-action="operator" data-value="+">+</button>
+
+        <button class="function-key" data-action="sign">±</button>
+        <button data-action="number" data-value="0">0</button>
+        <button data-action="decimal">.</button>
+        <button class="equals-key" data-action="equals">=</button>
+      </div>
+      <p class="keyboard-hint">Keyboard supported · Enter = Calculate · Esc = Clear</p>
+    </section>
+
+    <aside class="history-card">
+      <div class="history-heading">
+        <h2><span>◷</span> History</h2>
+        <button id="historyClear" title="Clear history">⌫</button>
+      </div>
+      <div class="history-list" id="historyList">
+        <p class="empty-history">Your calculations will appear here.</p>
+      </div>
+      <button class="copy-result" id="copyHistoryResult">▢ &nbsp; Copy Result</button>
+    </aside>
+  </main>
+
+  <footer class="footer">
+    <div class="footer-info">
+      <span><b>π</b> 3.14159265</span>
+      <span id="footerAngle">Degrees</span>
+      <span id="answerMemory">Ans = 0</span>
+    </div>
+    <p>Designed & Developed by <strong>Javeria Hammad</strong></p>
+    <small>© 2026 Nova Calculator. All Rights Reserved.</small>
+  </footer>
+
+  <div class="toast" id="toast" role="status"></div>
+  <script src="script.js"></script>
+</body>
+</html>
